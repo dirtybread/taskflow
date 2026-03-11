@@ -1,73 +1,205 @@
-# React + TypeScript + Vite
+# TaskFlow - 智能任务规划管理系统
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个帮助用户记录待做事项，并提供智能任务进度规划功能的 Web 应用。
 
-Currently, two official plugins are available:
+![TaskFlow](https://img.shields.io/badge/TaskFlow-v1.0.0-blue) ![React](https://img.shields.io/badge/React-19.2.0-61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.19-38BDF8)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 项目简介
 
-## React Compiler
+TaskFlow 是一个轻量级的任务管理工具，帮助用户：
+- 记录和管理待办事项
+- 按优先级和分类组织任务
+- 跟踪任务进度和完成状态
+- 使用筛选功能快速查找任务
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 功能特性
 
-## Expanding the ESLint configuration
+### 核心功能
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| 功能 | 描述 |
+|------|------|
+| 任务创建 | 支持设置标题、描述、优先级、分类和截止日期 |
+| 任务编辑 | 修改任务的所有属性 |
+| 任务删除 | 删除不需要的任务（带确认提示） |
+| 状态管理 | 支持待办、进行中、已完成、已取消四种状态 |
+| 快速完成 | 点击复选框快速标记任务完成 |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 分类管理
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+预设四种分类，每种都有独特的颜色标识：
+- 💼 工作 - 蓝色
+- 🏠 个人 - 绿色
+- 📚 学习 - 黄色
+- ❤️ 健康 - 红色
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 优先级
+
+四个优先级别，不同颜色区分：
+- 🔵 低 - 灰色标签
+- 🟡 中 - 蓝色标签
+- 🟠 高 - 橙色标签
+- 🔴 紧急 - 红色标签
+
+### 筛选功能
+
+- 按状态筛选（全部/待办/进行中/已完成/已取消）
+- 按优先级筛选（全部/低/中/高/紧急）
+- 一键清除筛选
+
+### 数据统计
+
+仪表盘实时显示：
+- 待办任务数量
+- 已逾期任务数量
+- 今日任务数量
+- 已完成任务数量
+
+### 数据持久化
+
+所有任务数据自动保存到浏览器本地存储（localStorage），刷新页面数据不丢失。
+
+## 界面预览
+
+### 主界面
+
+```
+┌─────────────────────────────────────────────────┐
+│  TaskFlow                                │
+│  智能任务规划管理系统                      │
+├─────────────────────────────────────────────────┤
+│                                         │
+│  [4] [1] [2] [15]  ← 统计卡片   │
+│  待办 逾期  今日  已完成               │
+│                                         │
+│  筛选: [状态▼] [优先级▼] [清除筛选]   │
+├─────────────────────────────────────────────────┤
+│  [ + 添加新任务 ]  ← 虚线按钮         │
+├─────────────────────────────────────────────────┤
+│  ● 任务标题 [中] 🏠 个人              │
+│    任务描述...                            │
+│    📅 截止日期: 3月15日            │
+│                           [🗑 删除]       │
+├─────────────────────────────────────────────────┤
+│  ☑ 已完成任务标题 [高] 💼 工作            │
+│    任务描述...                            │
+│                           [🗑 删除]       │
+└─────────────────────────────────────────────────┘
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 技术栈
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| 技术 | 版本 | 说明 |
+|------|--------|------|
+| React | 19.2.0 | UI 框架 |
+| TypeScript | 5.9.3 | 类型安全 |
+| Vite | 7.3.1 | 构建工具 |
+| Tailwind CSS | 3.4.19 | 样式框架 |
+| Zustand | 5.0.11 | 状态管理 |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 项目结构
+
 ```
+taskflow/
+├── src/
+│   ├── components/          # 组件目录
+│   │   ├── Dashboard/      # 主控面板
+│   │   ├── TaskCard/       # 任务卡片
+│   │   ├── TaskList/       # 任务列表
+│   │   └── AddTask/        # 添加任务表单
+│   ├── store/
+│   │   └── taskStore.ts    # Zustand 状态管理
+│   ├── types/
+│   │   └── index.ts        # TypeScript 类型定义
+│   └── utils/
+│       └── idGenerator.ts  # ID 生成工具
+├── public/                # 静态资源
+└── package.json           # 项目配置
+```
+
+## 环境配置
+
+### 必要条件
+
+- Node.js >= 18.0.0
+- npm 或 yarn 或 pnpm
+
+### 安装依赖
+
+```bash
+npm install
+```
+
+### 开发
+
+启动开发服务器：
+
+```bash
+npm run dev
+```
+
+访问 http://localhost:5173 查看应用。
+
+### 构建
+
+构建生产版本：
+
+```bash
+npm run build
+```
+
+构建产物在 `dist/` 目录。
+
+### 预览
+
+预览生产构建：
+
+```bash
+npm run preview
+```
+
+## 开发指南
+
+### 添加新功能
+
+1. 在 `src/components/` 中创建新组件
+2. 在 `src/types/index.ts` 中定义类型
+3. 在 `src/store/taskStore.ts` 中添加状态和操作
+4. 在 Dashboard 中集成新组件
+
+### 代码规范
+
+- 使用 `import type` 导入类型
+- 组件使用 PascalCase 命名
+- 文件夹与组件名保持一致
+- 遵循 ESLint 规则
+
+## 未来规划
+
+### Phase 2: 核心规划功能
+- [ ] 任务分解（子任务）
+- [ ] 日历视图
+- [ ] 任务拖拽排序
+
+### Phase 3: 高级功能
+- [ ] 任务依赖关系
+- [ ] 甘特图视图
+- [ ] 时间统计报告
+- [ ] 提醒通知
+
+### Phase 4: 优化扩展
+- [ ] 多设备数据同步
+- [ ] 团队协作
+- [ ] 数据导出/导入
+- [ ] 暗色模式
+
+## 许可证
+
+MIT
+
+## 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+## 联系方式
+
+- GitHub: https://github.com/dirtybread/taskflow
